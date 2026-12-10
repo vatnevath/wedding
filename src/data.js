@@ -9,7 +9,7 @@ export const couple = {
   monogramLeft: "វិជ្ជា",
   monogramRight: "ឈិនអៀង",
   groomParents: ["លោក វ៉ាត​​ កុសល", "អ្នកស្រី អ៉ី សំណាង"],
-  brideParents: ["លោក ព័រ ហ៊ាង", "អ្នកស្រី ពេក សាវេត"],
+  brideParents: ["លោក ប៉ា ឈិនអៀង", "អ្នកស្រី ម៉ាក់ ឈិនអៀង"],
 };
 
 export const coverDate =
@@ -17,7 +17,7 @@ export const coverDate =
 
 export const schedule = [
   {
-    label: "ថ្ងៃទី ២៥ មេសា",
+    label: "ថ្ងៃទី ១៩ កុម្ភៈ",
     events: [
       { time: "៨:០០", period: "ព្រឹក", title: "ពិធីហែរជំនួន" },
       { time: "១១:០០", period: "ព្រឹក", title: "អញ្ជើញភ្ញៀវកិតិ្តយសទទួលទានអាហារ" },
@@ -28,7 +28,7 @@ export const schedule = [
     ],
   },
   {
-    label: "ថ្ងៃទី ២៦ មេសា",
+    label: "ថ្ងៃទី ២០ កុម្ភៈ",
     events: [
       {
         time: "៨:០០",

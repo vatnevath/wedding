@@ -1,5 +1,4 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from "vue";
 import { assetUrl, couple, coverDate } from "../data";
 
 defineProps({
@@ -8,67 +7,6 @@ defineProps({
 });
 
 const emit = defineEmits(["open", "toggle-music"]);
-
-const canvas = ref(null);
-let frame = 0;
-let stopResize = () => {};
-
-onMounted(() => {
-  const c = canvas.value;
-  const ctx = c.getContext("2d");
-  const petals = [];
-
-  const resize = () => {
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
-  };
-  resize();
-  window.addEventListener("resize", resize);
-  stopResize = () => window.removeEventListener("resize", resize);
-
-  const spawn = () => ({
-    x: Math.random() * c.width,
-    y: -20,
-    size: Math.random() * 5 + 2,
-    speedY: Math.random() * 0.8 + 0.3,
-    speedX: Math.random() * 0.5 - 0.25,
-    rot: Math.random() * 360,
-    rotSpeed: Math.random() * 1.5 - 0.75,
-    opacity: Math.random() * 0.35 + 0.1,
-    color: Math.random() > 0.6 ? "rgba(201,146,42," : "rgba(180,30,60,",
-  });
-
-  const tick = () => {
-    ctx.clearRect(0, 0, c.width, c.height);
-    if (petals.length < 22) petals.push(spawn());
-    for (let i = petals.length - 1; i >= 0; i--) {
-      const p = petals[i];
-      p.y += p.speedY;
-      p.x += p.speedX;
-      p.rot += p.rotSpeed;
-      if (p.y > c.height + 20) {
-        petals.splice(i, 1);
-        continue;
-      }
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate((p.rot * Math.PI) / 180);
-      ctx.globalAlpha = p.opacity;
-      ctx.fillStyle = `${p.color}${p.opacity})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    frame = requestAnimationFrame(tick);
-  };
-  tick();
-});
-
-onBeforeUnmount(() => {
-  cancelAnimationFrame(frame);
-  stopResize();
-});
 </script>
 
 <template>
@@ -102,8 +40,6 @@ onBeforeUnmount(() => {
     >
       ❧ សិរីមង្គលអាពាហ៍ពិពាហ៍ ❧
     </p>
-
-    <canvas ref="canvas" class="pointer-events-none absolute inset-0 z-[3]"></canvas>
 
     <div class="relative z-[6] flex w-[min(440px,94vw)] flex-col items-center px-6 pt-8 pb-10 text-center md:w-[min(560px,60vw)] md:px-9 md:pt-11 md:pb-13">
       <button

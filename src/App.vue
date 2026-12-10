@@ -10,6 +10,7 @@ import LocationSection from "./components/LocationSection.vue";
 import RsvpSection from "./components/RsvpSection.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import Lightbox from "./components/Lightbox.vue";
+import FallingFlowers from "./components/FallingFlowers.vue";
 
 const loading = ref(true);
 const loadingGone = ref(false);
@@ -129,6 +130,8 @@ onBeforeUnmount(() => navObserver?.disconnect());
 
 <template>
   <div>
+    <FallingFlowers />
+
     <div
       v-if="!loadingGone"
       class="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-deep transition-opacity duration-1000"
