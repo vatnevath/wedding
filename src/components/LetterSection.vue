@@ -1,4 +1,5 @@
 <script setup>
+import { assetUrl } from "../data";
 import SectionHeading from "./SectionHeading.vue";
 
 defineProps({
@@ -30,7 +31,7 @@ defineProps({
 
       <p class="mt-3 text-right font-heading text-[clamp(11px,3vw,13px)] text-gold-2">
         វិជ្ជា
-        <img src="/image/arrow.png" alt="" class="mx-1 inline h-[0.8em] align-middle" />
+        <img :src="assetUrl('image/arrow.png')" alt="" class="mx-1 inline h-[0.8em] align-middle" />
         ឈិនអៀង
       </p>
     </article>

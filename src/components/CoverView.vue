@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from "vue";
-import { couple, coverDate } from "../data";
+import { assetUrl, couple, coverDate } from "../data";
 
 defineProps({
   guestName: { type: String, required: true },
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
       </p>
 
       <div class="relative mx-auto mb-5 w-[min(360px,78vw)] md:w-[min(380px,80vw)]">
-        <img src="/image/crest-frame.png" alt="" class="h-auto w-full drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]" />
+        <img :src="assetUrl('image/crest-frame.png')" alt="" class="h-auto w-full drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]" />
         <div
           class="gold-script absolute top-1/2 left-1/2 w-[55%] -translate-x-1/2 -translate-y-1/2 text-center font-heading text-[clamp(22px,6vw,30px)] leading-[1.25]"
         >
@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
       </p>
 
       <div class="relative w-[min(340px,88vw)]">
-        <img src="/image/banner-frame.png" alt="" class="h-[130px] w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" />
+        <img :src="assetUrl('image/banner-frame.png')" alt="" class="h-[130px] w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" />
         <span
           class="pointer-events-none absolute top-[69%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-heading text-[clamp(12px,3.4vw,15px)] whitespace-nowrap text-gold-3 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]"
         >

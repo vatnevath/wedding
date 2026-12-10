@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
-import { API_URL, gallery, sections } from "./data";
+import { API_URL, assetUrl, gallery, sections } from "./data";
 import CoverView from "./components/CoverView.vue";
 import HomeSection from "./components/HomeSection.vue";
 import ScheduleSection from "./components/ScheduleSection.vue";
@@ -146,7 +146,7 @@ onBeforeUnmount(() => navObserver?.disconnect());
       @toggle-music="toggleMusic"
     />
 
-    <audio ref="audio" loop preload="none" src="/music.mp3"></audio>
+    <audio ref="audio" loop preload="none" :src="assetUrl('music.mp3')"></audio>
 
     <template v-if="opened">
       <button

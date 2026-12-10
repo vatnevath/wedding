@@ -1,6 +1,8 @@
 export const API_URL =
   "https://script.google.com/macros/s/AKfycbzDWpn1tvbQfTU4AFjQlRTfnKOa-C7IDc1W-wXUOAA1_kRB4J6k5nGUr9eVQOobsIXu/exec";
 
+export const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const couple = {
   groom: "វ៉ាត វិជ្ជា",
   bride: "ឈឿន ឈិនអៀង",
@@ -46,12 +48,12 @@ export const schedule = [
 ];
 
 export const gallery = [
-  { src: "/image/image1.jpg", wide: true },
-  { src: "/image/image2.jpg", wide: false },
-  { src: "/image/image3.jpg", wide: false },
-  { src: "/image/image4.jpg", wide: false },
-  { src: "/image/image5.jpg", wide: false },
-  { src: "/image/image6.jpg", wide: true },
+  { src: assetUrl("image/image1.jpg"), wide: true },
+  { src: assetUrl("image/image2.jpg"), wide: false },
+  { src: assetUrl("image/image3.jpg"), wide: false },
+  { src: assetUrl("image/image4.jpg"), wide: false },
+  { src: assetUrl("image/image5.jpg"), wide: false },
+  { src: assetUrl("image/image6.jpg"), wide: true },
 ];
 
 export const sections = [
