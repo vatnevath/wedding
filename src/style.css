@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Moul", serif;
+  --font-body: "Siemreap", serif;
+  --font-caps: "Cinzel", serif;
+  --color-gold: #c9922a;
+  --color-gold-2: #dba53a;
+  --color-gold-3: #ecc060;
+  --color-gold-4: #f5d980;
+  --color-cream: #fdf8ef;
+  --color-crimson: #7b1527;
+  --color-deep: #3d0910;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #3d0910;
+  color: #ecc060;
+  font-family: "Siemreap", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+::-webkit-scrollbar-track {
+  background: #3d0910;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 146, 42, 0.38);
+}
+
+.invite-bg {
+  background: linear-gradient(180deg, #4a0d18 0%, #6b1122 40%, #7b1527 70%, #550e1a 100%);
+}
+
+.cover-bg {
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -5%, rgba(201, 146, 42, 0.1), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 20% 110%, rgba(201, 146, 42, 0.07), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 80% 110%, rgba(201, 146, 42, 0.07), transparent 55%),
+    linear-gradient(180deg, #4a0d18 0%, #6b1122 30%, #7b1527 55%, #6b1122 80%, #3d0910 100%);
+}
+
+.cover-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='rgba(180,120,30,0.06)' stroke-width='0.8'%3E%3Cellipse cx='60' cy='60' rx='28' ry='40'/%3E%3Cellipse cx='60' cy='60' rx='40' ry='28'/%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Cpath d='M60 20 Q80 40 60 60 Q40 40 60 20Z'/%3E%3Cpath d='M60 100 Q80 80 60 60 Q40 80 60 100Z'/%3E%3Cpath d='M20 60 Q40 80 60 60 Q40 40 20 60Z'/%3E%3Cpath d='M100 60 Q80 80 60 60 Q80 40 100 60Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+.gold-script {
+  background: linear-gradient(
+    180deg,
+    #ffe89a 0%,
+    #c9922a 25%,
+    #7a4510 50%,
+    #c9922a 72%,
+    #ffe89a 88%,
+    #5c3210 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #3d1f08;
+  filter: drop-shadow(0 1px 0 rgba(255, 230, 140, 0.7))
+    drop-shadow(0 -1px 0 rgba(60, 25, 5, 0.8)) drop-shadow(0 2px 4px rgba(40, 15, 3, 0.6));
+}
+
+.gold-btn {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  color: #3d0910;
+  font-family: "Moul", serif;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #c9922a 0%, #dba53a 40%, #ecc060 60%, #dba53a 100%);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(201, 146, 42, 0.4);
+  transition: transform 0.3s ease;
+}
+.gold-btn:hover {
+  transform: translateY(-2px);
+}
+.gold-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(200%);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.section-rule {
+  position: relative;
+}
+.section-rule + .section-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 146, 42, 0.35), transparent);
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: scale(1) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+  }
+}
+
+.flutter {
+  animation: flutter 2.5s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes bar-expand {
+  to {
+    width: 100px;
+  }
+}
+
+.load-bar {
+  width: 0;
+  animation: bar-expand 1.2s 0.8s forwards;
+}
